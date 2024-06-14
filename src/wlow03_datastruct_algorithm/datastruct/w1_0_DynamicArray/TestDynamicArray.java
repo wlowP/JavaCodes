@@ -4,7 +4,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 /**
- * 动态数组 (线性表的数组描述) <br>
+ * <h1>动态数组 (线性表的数组描述)</h1>
  * 性能: <br>
  *  - 根据索引访问: O(1) <br>
  *  - 增删: 头部: O(n); 中间: O(n); 尾部: O(1) (跟扩容的情况均摊来说)

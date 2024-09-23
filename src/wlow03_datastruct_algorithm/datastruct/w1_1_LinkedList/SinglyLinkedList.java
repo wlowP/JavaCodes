@@ -36,11 +36,11 @@ class SinglyLinkedList implements Iterable<Integer> {
      * @param value 要加入的元素
      */
     public void addFirst(int value) {
-      /*Node node = new Node(value, null);
-      if (head != null) {
-          node.next = head;
-      }
-      head = node;*/
+        /*Node node = new Node(value, null);
+        if (head != null) {
+            node.next = head;
+        }
+        head = node;*/
         // 代码可以被大幅简化...🤣🤣🤣
         head = new Node(value, head);
     }

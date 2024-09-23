@@ -19,6 +19,13 @@ public class _6_0_Format {
         System.out.printf("%x \n", 111); // 111->6f
         System.out.printf("%X \n", 111); // 111)->6F(大写)
 
+        // 格式化时补0: %0m, m为补0后的总长度
+        System.out.printf("%05d \n", 66); // 00066
+        // 格式化时补空格
+        System.out.printf("%5d \n", 99); //    99(左边三个空格)
+        // 右边补空格
+        System.out.printf("%-5d \n", 99); // 99   (右边三个空格)
+
         // *****小数*****
         // 科学计数法输出浮点数: %e %E为大写
         System.out.printf("%e; %E \n", 1428.57, 666.77F); // 1.428570e+03; 6.667700E+02

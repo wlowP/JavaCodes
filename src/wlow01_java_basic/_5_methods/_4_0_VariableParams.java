@@ -10,7 +10,7 @@ public class _4_0_VariableParams {
         System.out.println(sum(nums)); // 21
     }
 
-    public static int sum(int...nums){
+    public static int sum(int... nums){
         System.out.println(nums[4]); // 5
         int sum = 0;
         for (int num : nums) {

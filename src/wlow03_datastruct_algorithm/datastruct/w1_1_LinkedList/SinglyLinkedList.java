@@ -9,7 +9,7 @@ import java.util.stream.Stream;
 /**
  * <h1>单向链表 SinglyLinkedList</h1>
  */
-class SinglyLinkedList implements Iterable<Integer> {
+public class SinglyLinkedList implements Iterable<Integer> {
     // 链表的头节点
     private Node head;
 
@@ -148,7 +148,7 @@ class SinglyLinkedList implements Iterable<Integer> {
      * 因为Node可以不依附于外部的链表结构而存在 <br>
      * 也不需要访问外部类的非静态成员, 所以定义为静态内部类
      */
-    private static class Node {
+    public static class Node {
         int value;
         Node next;
 

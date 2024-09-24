@@ -12,15 +12,17 @@ public class R09_PascalTriangle {
         init(height);
 
         // 用二维数组triangle进行备忘
-        /*for (int i = 0; i < height; i++) {
+        for (int i = 0; i < height; i++) {
             for (int j = 0; j <= i; j++) {
                 System.out.printf("%-5d", element(i, j));
             }
             System.out.println();
-        }*/
+        }
 
-        // 仅用一行数组计算
-        element1(height);
+        System.out.println("=======");
+
+        // 仅用一行数组计算, 动态规划
+        dp(height);
     }
 
     /**
@@ -63,7 +65,7 @@ public class R09_PascalTriangle {
      * <h3>2. 在一个数组内计算每一行 (动态规划)</h3>
      */
     static int[] row;
-    public static void element1(int height) {
+    public static void dp(int height) {
         for (int i = 0; i < height; i++) {
             // 📌每次从后往前计算, 就能一直复用一个数组
             for (int j = i; j > 0; j--) {

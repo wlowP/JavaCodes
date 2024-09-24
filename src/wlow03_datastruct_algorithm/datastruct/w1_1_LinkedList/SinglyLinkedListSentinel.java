@@ -11,7 +11,7 @@ import java.util.stream.Stream;
  * 链表的头节点不是指向第一个元素, 而是指向一个占位的节点, 称之为<b>「哨兵节点」</b> <br>
  * 这样以后查询/增删的时候就<b>📌📌不用额外考虑链表为空, 增删头节点的特殊情况了</b>
  */
-class SinglyLinkedListSentinel implements Iterable<Integer> {
+public class SinglyLinkedListSentinel implements Iterable<Integer> {
     // 📌📌链表的头节点, 默认指向一个哨兵节点. 哨兵节点的value值无意义
     private final Node head = new Node(0, null);
 
@@ -36,6 +36,10 @@ class SinglyLinkedListSentinel implements Iterable<Integer> {
         } else {
             throw new IndexOutOfBoundsException();
         }
+    }
+
+    public Node getHead() {
+        return head.next;
     }
 
     /**
@@ -160,9 +164,9 @@ class SinglyLinkedListSentinel implements Iterable<Integer> {
      * 因为Node可以不依附于外部的链表结构而存在 <br>
      * 也不需要访问外部类的非静态成员, 所以定义为静态内部类
      */
-    private static class Node {
-        int value;
-        Node next;
+    public static class Node {
+        public int value;
+        public Node next;
 
         public Node(int value, Node next) {
             this.value = value;

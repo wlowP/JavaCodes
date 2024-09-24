@@ -11,7 +11,7 @@ import java.util.stream.Stream;
  * 节点类Node的成员中多了一个指针prev指向上一个节点 <br>
  * 并且, 链表<b>头部和尾部都存在一个占位的哨兵节点</b>
  */
-class DoublyLinkedListSentinel implements Iterable<Integer> {
+public class DoublyLinkedListSentinel implements Iterable<Integer> {
     /**
      * <h2>链表头部和尾部各存在一个占位的哨兵节点</h2>
      * 由于要互相引用, 因此在构造方法中初始化 <br>
@@ -165,7 +165,7 @@ class DoublyLinkedListSentinel implements Iterable<Integer> {
      * <h3>节点内部类. </h3>
      * 因为是双向链表, 所以多了一个指针prev指向上一个节点
      */
-    private static class Node {
+    public static class Node {
         Node next;
         Node prev;
         int value;

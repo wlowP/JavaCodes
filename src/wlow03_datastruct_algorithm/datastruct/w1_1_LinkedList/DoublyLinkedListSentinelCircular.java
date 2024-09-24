@@ -154,7 +154,7 @@ public class DoublyLinkedListSentinelCircular implements Iterable<Integer> {
     /**
      * <h3>节点内部类(双向链表)</h3>
      */
-    private static class Node {
+    public static class Node {
         Node next;
         Node prev;
         int value;

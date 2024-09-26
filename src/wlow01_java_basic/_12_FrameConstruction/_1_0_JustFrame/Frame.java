@@ -12,7 +12,7 @@ public class Frame {
         jf.setLayout(null);
         JLabel jl = new JLabel("文本测试文本测试文本测试文本测试");
         jl.setBounds(0, 0, 500, 250);
-        jl.setFont(new Font("华文隶书", 0, 30));
+        jl.setFont(new Font("华文隶书", Font.PLAIN, 30));
         jf.add(jl);
         jf.setVisible(true);
 

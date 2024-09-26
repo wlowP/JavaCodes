@@ -1,4 +1,4 @@
-package wlow03_datastruct_algorithm.algorithm.w0_0_BinarySearch;
+package wlow03_datastruct_algorithm.algorithm.w0_0_Introduction;
 
 /**
  * 二分查找及其各种优化 <br>

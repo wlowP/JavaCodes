@@ -1,28 +1,27 @@
 package wlow03_datastruct_algorithm.algorithm.w2_0_Recursion;
 
-import java.util.StringJoiner;
+import wlow03_datastruct_algorithm.datastruct.w1_1_LinkedList.ListNode;
 
 /**
  * <h2>反转单向链表</h2>
- * 力扣: https://leetcode.cn/problems/reverse-linked-list/
+ * https://leetcode.cn/problems/reverse-linked-list/
  */
 public class R10_ReverseLinkedList {
     public static void main(String[] args) {
         // [1, 2, 3]
-        ListNode head = new ListNode(1, null);
-        head.next = new ListNode(3, head.next);
-        head.next = new ListNode(2, head.next);
+        ListNode head = ListNode.ofList(1, 2, 3);
 
+        ListNode.print(head);
         ListNode newHead = new ListNode();
         reverse(head, newHead);
 
-        print(head);
+        ListNode.print(head);
         // 1. 正序遍历并构造新链表
-        print(newHead.next);
+        ListNode.print(newHead.next);
 
         // 2. 递归倒序遍历, 修改原链表并返回反转后的链表头
         ListNode reversed = reverse(head);
-        print(reversed);
+        ListNode.print(reversed);
 
         // reset
         System.out.println("=====reset=====");
@@ -30,7 +29,7 @@ public class R10_ReverseLinkedList {
         head.next = new ListNode(3, head.next);
         head.next = new ListNode(2, head.next);
 
-        print(reverse1(head));
+        ListNode.print(reverse1(head));
     }
 
     /**
@@ -95,30 +94,5 @@ public class R10_ReverseLinkedList {
             newHead = temp;
         }
         return newHead;
-    }
-
-    public static class ListNode {
-        public int value;
-        public ListNode next;
-
-        public ListNode() {}
-
-        public ListNode(int value) {
-            this.value = value;
-        }
-
-        public ListNode(int value, ListNode next) {
-            this.value = value;
-            this.next = next;
-        }
-    }
-
-    public static void print(ListNode cur) {
-        StringJoiner sj = new StringJoiner(", ", "[", "]");
-        while (cur != null) {
-            sj.add(String.valueOf(cur.value));
-            cur = cur.next;
-        }
-        System.out.println(sj);
     }
 }

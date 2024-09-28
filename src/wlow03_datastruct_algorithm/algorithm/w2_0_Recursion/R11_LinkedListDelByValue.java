@@ -92,7 +92,7 @@ public class R11_LinkedListDelByValue {
 
     /**
      * <h3>方法3 - 正序递归删除</h3>
-     * 📌📌
+     * 📌📌deleteByValue2(cur, value): 返回以cur为首的链表, 其中值为value的节点都已被删除.
      */
     public static ListNode deleteByValue2(ListNode cur, int value) {
         if (cur != null) {

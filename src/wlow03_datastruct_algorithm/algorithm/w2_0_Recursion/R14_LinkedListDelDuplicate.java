@@ -30,11 +30,13 @@ public class R14_LinkedListDelDuplicate {
             if (cur.value == cur.next.value) {
                 // 发现值相等, 先循环删除当前节点后所有值相等的节点
                 do {
-                    cur.next = cur.next.next;
+                    // 这样是在不断移动指针直到不重复的节点
+                    cur = cur.next;
+                    // 也可以是 cur.next = cur.next.next 直接删除节点
                 } while (cur.next != null && cur.value == cur.next.value);
                 // 然后再借助prev指针将当前节点也删除
                 prev.next = cur.next;
-                // 📌📌但是尾部节点的情况需要额外判断
+                // 📌📌但是尾部节点的情况需要额外判断, 因为最外层的while循环判断的是cur.next != null
                 if (cur.next == null) {
                     break;
                 }

@@ -23,7 +23,7 @@ public class R16_LinkedListMergeMultiple {
 
     /**
      * <h3>方法1 - 递归</h3>
-     * 类似<b>归并排序</b>的归并部分 - <b>'分而治之'</b> <br>
+     * 类似<b>归并排序</b>的归并部分 - <b>'分而治之'</b> - 分, 治, 合 <br>
      * mergeMultipleLists(lists, i, j): 将lists里面索引从i到j的链表全部合并. <br>
      * 递归时ij的范围减半, 然后复用合并两个链表的方法将(i, mid - 1), (mid, j)的部分再合并起来. <br>
      * i = j, 或者 i = j - 1 的情况就是递归出口

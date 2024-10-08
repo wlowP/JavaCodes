@@ -83,7 +83,11 @@ public class R15_LinkedListMerge {
      * <h3>方法2 - 递归</h3>
      * 📌📌递归时不需要cur指针了, 直接就地修改链表节点的next <br>
      * 然后返回较小的节点 <br>
-     * '穿针引线'的感觉
+     * '穿针引线'的感觉 <br>
+     * <b>思路: </b><br>
+     *   首先想到每次递归最后返回较小的节点 <br>
+     *   然后观察到, 每层递归的返回值按照'递'的方向串联起来即为所求的合并链表 <br>
+     *   于是, 每次递归返回较小节点前先把返回值串起来, 即先修改较小节点的next
      */
     public static ListNode merge2(ListNode a, ListNode b) {
         if (a == null) {

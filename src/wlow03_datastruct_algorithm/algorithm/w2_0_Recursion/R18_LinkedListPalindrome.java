@@ -7,13 +7,13 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * <h2>判断链表是否为回文链表</h2>
+ * <h2>判断单向链表是否为回文链表</h2>
  * https://leetcode.cn/problems/palindrome-linked-list
  */
 public class R18_LinkedListPalindrome {
     public static void main(String[] args) {
         ListNode list = ListNode.ofList(1, 2, 3, 3, 2, 1);
-        System.out.println(isPalindrome1(list));
+        System.out.println(isPalindrome2(list));
     }
 
     /**
@@ -39,7 +39,7 @@ public class R18_LinkedListPalindrome {
     }
 
     /**
-     * <h3>方法2 - 从中点'对折', 反转一半然后比较</h3>
+     * <h3>方法2 - 📌📌从中点'对折', 反转一半然后比较</h3>
      * 时空复杂度分别为O(n), O(1) <br>
      * 找中点: {@link R17_LinkedListMiddleNode} <br>
      * 反转链表: {@link R10_ReverseLinkedList}
@@ -62,6 +62,44 @@ public class R18_LinkedListPalindrome {
             }
             head = head.next;
             halfReversed = halfReversed.next;
+        }
+
+        return true;
+    }
+
+    /**
+     * <h3>方法2优化📌📌</h3>
+     * 时间常数优化, 复杂度不变. <br>
+     * 找中点和反转的操作可以同时进行, 只不过此时反转的是前半个链表
+     */
+    public static boolean isPalindrome2(ListNode head) {
+        // 先找中点, 同时反转前半部分链表
+        ListNode middle = head;
+        ListNode b = head;
+        ListNode temp;
+        ListNode halfReversed = null;
+        while (b != null && b.next != null) {
+            // 寻找中点和反转的操作整到一起
+            // 结果: 将中间节点之前的链表反转
+            temp = middle;
+            middle = middle.next;
+            b = b.next.next;
+            temp.next = halfReversed;
+            halfReversed = temp;
+        }
+
+        // 链表有奇数个节点时, 跳过中间节点, 因为不需要考虑
+        // 也能确保middle和halfReversed的长度保持相等
+        if (b != null) {
+            middle = middle.next;
+        }
+
+        while (halfReversed != null) {
+            if (halfReversed.value != middle.value) {
+                return false;
+            }
+            halfReversed = halfReversed.next;
+            middle = middle.next;
         }
 
         return true;

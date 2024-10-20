@@ -33,6 +33,18 @@ public class ListNode {
         System.out.println(sj);
     }
 
+    // 直接sout打印
+    @Override
+    public String toString() {
+        StringJoiner sj = new StringJoiner(", ", "[", "]");
+        ListNode cur = this;
+        while (cur != null) {
+            sj.add(String.valueOf(cur.value));
+            cur = cur.next;
+        }
+        return sj.toString();
+    }
+
     // 根据传入的可变参数构造链表, 返回头节点
     public static ListNode ofList(int... nums) {
         ListNode head = null;

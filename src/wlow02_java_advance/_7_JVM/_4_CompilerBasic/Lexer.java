@@ -278,6 +278,6 @@ public class Lexer {
         Lexer lexer = new Lexer(inputText);
         List<Token> allToken = lexer.getAllToken();
         allToken.forEach(token -> System.out.printf("%s: %s (%d %d, %d)\n", token.value, token.type, token.line, token.column, token.length));
-        System.out.println(allToken.size());
+        System.out.println("tokens: " + allToken.size());
     }
 }

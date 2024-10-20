@@ -2,6 +2,7 @@ package wlow02_java_advance._7_JVM._4_CompilerBasic;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 public enum TokenType {
@@ -13,7 +14,7 @@ public enum TokenType {
     ASSIGN("="),
     LT("<"),
     GT(">"),
-    EQ("="),
+    EQ("=="),
     NE("!="),
     GE(">="),
     LE("<="),
@@ -46,15 +47,13 @@ public enum TokenType {
 
     final String value;
 
-    static final List<TokenType> tokenTypeValues = Arrays.stream(TokenType.values()).collect(Collectors.toList());
+    static final Map<String, TokenType> tokenTypeValues = Arrays.stream(TokenType.values()).collect(Collectors.toMap(
+            token -> token.value,
+            token -> token
+    ));
 
     static TokenType getByValue(String value) {
-        for (TokenType tokenType : tokenTypeValues) {
-            if (tokenType.value.equals(value)) {
-                return tokenType;
-            }
-        }
-        return null;
+        return tokenTypeValues.get(value);
     }
 
     TokenType(String value) {

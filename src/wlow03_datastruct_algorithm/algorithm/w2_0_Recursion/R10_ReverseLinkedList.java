@@ -68,7 +68,7 @@ public class R10_ReverseLinkedList {
      * 是循环操作, 空间效率比递归要高 <br>
      *  其实就是准备了两个链表数据结构, 旧链表不断removeFirst并返回被删除节点 <br>
      *  新链表不断addFirst <br>
-     * 上述为内容此方法的<b>面向对象版本</b>:
+     *  下面为此方法的<b>面向对象版本</b>:
      * <pre><code>
      *     SinglyLinkedList oldList = new SinglyLinkedList(oldHead);
      *     SinglyLinkedList newList = new SinglyLinkedList();

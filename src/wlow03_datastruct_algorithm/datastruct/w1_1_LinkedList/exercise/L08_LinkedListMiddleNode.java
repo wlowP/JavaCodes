@@ -1,4 +1,4 @@
-package wlow03_datastruct_algorithm.algorithm.w2_0_Recursion;
+package wlow03_datastruct_algorithm.datastruct.w1_1_LinkedList.exercise;
 
 import wlow03_datastruct_algorithm.datastruct.w1_1_LinkedList.ListNode;
 
@@ -6,7 +6,7 @@ import wlow03_datastruct_algorithm.datastruct.w1_1_LinkedList.ListNode;
  * <h2>查找链表的中间节点. 如果中间节点有两个则返回第二个</h2>
  * https://leetcode.cn/problems/middle-of-the-linked-list
  */
-public class R17_LinkedListMiddleNode {
+public class L08_LinkedListMiddleNode {
     public static void main(String[] args) {
         ListNode list = ListNode.ofList(3, 2, 1, 5, 4);
         ListNode mid = getMiddleNode1(list);

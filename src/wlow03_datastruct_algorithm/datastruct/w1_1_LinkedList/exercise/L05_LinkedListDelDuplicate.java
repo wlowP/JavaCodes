@@ -1,11 +1,11 @@
-package wlow03_datastruct_algorithm.algorithm.w2_0_Recursion;
+package wlow03_datastruct_algorithm.datastruct.w1_1_LinkedList.exercise;
 
 import wlow03_datastruct_algorithm.datastruct.w1_1_LinkedList.ListNode;
 
 /**
  * <h2>有序单向链表删除值重复的节点, 重复的元素一个都不留. 返回去重后的链表</h2>
  */
-public class R14_LinkedListDelDuplicate {
+public class L05_LinkedListDelDuplicate {
     public static void main(String[] args) {
         ListNode head = ListNode.ofList(1, 1, 2, 2, 2, 3, 4, 4, 5, 5, 6, 7, 7);
 

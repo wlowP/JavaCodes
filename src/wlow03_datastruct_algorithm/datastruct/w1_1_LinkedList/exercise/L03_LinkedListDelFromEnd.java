@@ -1,4 +1,4 @@
-package wlow03_datastruct_algorithm.algorithm.w2_0_Recursion;
+package wlow03_datastruct_algorithm.datastruct.w1_1_LinkedList.exercise;
 
 import wlow03_datastruct_algorithm.datastruct.w1_1_LinkedList.ListNode;
 
@@ -6,7 +6,7 @@ import wlow03_datastruct_algorithm.datastruct.w1_1_LinkedList.ListNode;
  * <h2>单向链表删除倒数第n个节点, 返回新链表的头结点</h2>
  * https://leetcode.cn/problems/remove-nth-node-from-end-of-list
  */
-public class R12_LinkedListDelFromEnd {
+public class L03_LinkedListDelFromEnd {
     public static void main(String[] args) {
         ListNode head = ListNode.ofList(1, 2, 3, 4, 5);
         ListNode.print(head);

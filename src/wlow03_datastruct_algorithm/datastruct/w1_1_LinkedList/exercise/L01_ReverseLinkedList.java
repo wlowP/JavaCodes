@@ -1,4 +1,4 @@
-package wlow03_datastruct_algorithm.algorithm.w2_0_Recursion;
+package wlow03_datastruct_algorithm.datastruct.w1_1_LinkedList.exercise;
 
 import wlow03_datastruct_algorithm.datastruct.w1_1_LinkedList.ListNode;
 
@@ -6,7 +6,7 @@ import wlow03_datastruct_algorithm.datastruct.w1_1_LinkedList.ListNode;
  * <h2>反转单向链表</h2>
  * https://leetcode.cn/problems/reverse-linked-list/
  */
-public class R10_ReverseLinkedList {
+public class L01_ReverseLinkedList {
     public static void main(String[] args) {
         // [1, 2, 3]
         ListNode head = ListNode.ofList(1, 2, 3);

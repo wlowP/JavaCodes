@@ -1,4 +1,4 @@
-package wlow03_datastruct_algorithm.algorithm.w2_0_Recursion;
+package wlow03_datastruct_algorithm.datastruct.w1_1_LinkedList.exercise;
 
 import wlow03_datastruct_algorithm.datastruct.w1_1_LinkedList.ListNode;
 
@@ -9,7 +9,7 @@ import java.util.Set;
  * <h2>检测单向链表中的环并返回环的起始节点. 否则返回null</h2>
  * https://leetcode.cn/problems/linked-list-cycle-ii
  */
-public class R20_LinkedListCycleII {
+public class L11_LinkedListCycleII {
     public static void main(String[] args) {
         ListNode list = ListNode.ofList(1, 2, 3, 4, 5, 6);
 
@@ -29,7 +29,7 @@ public class R20_LinkedListCycleII {
     /**
      * <h3>方法1 - 快慢指针法 (龟兔赛跑)</h3>
      * 实则为弗洛伊德环检测算法(龟兔赛跑算法)的整体. <br>
-     * 先用 {@link R19_LinkedListCycle} 判断, 有环时让其中一个指针回到链表头, 另一个在原地不动 <br>
+     * 先用 {@link L10_LinkedListCycle} 判断, 有环时让其中一个指针回到链表头, 另一个在原地不动 <br>
      * 然后两个指针都每次只走一步, 下次相遇时就是在环的入口 <br>
      * 时空复杂度分别为O(n), O(1)
      */

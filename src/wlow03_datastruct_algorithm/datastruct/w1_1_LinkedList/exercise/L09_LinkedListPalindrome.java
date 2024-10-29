@@ -1,4 +1,4 @@
-package wlow03_datastruct_algorithm.algorithm.w2_0_Recursion;
+package wlow03_datastruct_algorithm.datastruct.w1_1_LinkedList.exercise;
 
 import wlow03_datastruct_algorithm.datastruct.w1_1_LinkedList.ListNode;
 
@@ -10,7 +10,7 @@ import java.util.Objects;
  * <h2>判断单向链表是否为回文链表</h2>
  * https://leetcode.cn/problems/palindrome-linked-list
  */
-public class R18_LinkedListPalindrome {
+public class L09_LinkedListPalindrome {
     public static void main(String[] args) {
         ListNode list = ListNode.ofList(1, 2, 3, 3, 2, 1);
         System.out.println(isPalindrome2(list));
@@ -41,20 +41,20 @@ public class R18_LinkedListPalindrome {
     /**
      * <h3>方法2 - 📌📌从中点'对折', 反转一半然后比较</h3>
      * 时空复杂度分别为O(n), O(1) <br>
-     * 找中点: {@link R17_LinkedListMiddleNode} <br>
-     * 反转链表: {@link R10_ReverseLinkedList}
+     * 找中点: {@link L08_LinkedListMiddleNode} <br>
+     * 反转链表: {@link L01_ReverseLinkedList}
      */
     public static boolean isPalindrome1(ListNode head) {
         if (head == null || head.next == null) {
             return true;
         }
         // 先找中点
-        ListNode middle = R17_LinkedListMiddleNode.getMiddleNode1(head);
+        ListNode middle = L08_LinkedListMiddleNode.getMiddleNode1(head);
 
         // 然后反转一半, '对折'
         // 此方法会修改原链表list, 删除middle之后的节点
         // 则list.length或者等于halfReversed.length(链表长度为奇数), 或者比halfReversed.length大1
-        ListNode halfReversed = R10_ReverseLinkedList.reverse1(middle);
+        ListNode halfReversed = L01_ReverseLinkedList.reverse1(middle);
 
         while (halfReversed != null) {
             if (head.value != halfReversed.value) {

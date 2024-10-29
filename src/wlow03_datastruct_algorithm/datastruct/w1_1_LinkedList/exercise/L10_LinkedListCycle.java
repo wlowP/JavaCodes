@@ -1,4 +1,4 @@
-package wlow03_datastruct_algorithm.algorithm.w2_0_Recursion;
+package wlow03_datastruct_algorithm.datastruct.w1_1_LinkedList.exercise;
 
 import wlow03_datastruct_algorithm.datastruct.w1_1_LinkedList.ListNode;
 
@@ -9,7 +9,7 @@ import java.util.Set;
  * <h2>判断单向链表中是否包含环</h2>
  * https://leetcode.cn/problems/linked-list-cycle
  */
-public class R19_LinkedListCycle {
+public class L10_LinkedListCycle {
     public static void main(String[] args) {
         ListNode cycle = new ListNode(2, null);
         ListNode listWithCycle = new ListNode(1, cycle);

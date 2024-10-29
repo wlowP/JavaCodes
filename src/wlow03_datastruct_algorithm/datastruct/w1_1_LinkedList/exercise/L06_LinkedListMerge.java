@@ -1,4 +1,4 @@
-package wlow03_datastruct_algorithm.algorithm.w2_0_Recursion;
+package wlow03_datastruct_algorithm.datastruct.w1_1_LinkedList.exercise;
 
 import wlow03_datastruct_algorithm.datastruct.w1_1_LinkedList.ListNode;
 
@@ -7,7 +7,7 @@ import wlow03_datastruct_algorithm.datastruct.w1_1_LinkedList.ListNode;
  * 新链表的节点应当由原链表拼接而成 <br>
  * https://leetcode.cn/problems/merge-two-sorted-lists
  */
-public class R15_LinkedListMerge {
+public class L06_LinkedListMerge {
     public static void main(String[] args) {
         ListNode list1 = ListNode.ofList(1, 2, 4);
         ListNode list2 = ListNode.ofList(3, 4, 5, 6, 7, 10);

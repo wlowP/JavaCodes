@@ -1,4 +1,4 @@
-package wlow03_datastruct_algorithm.algorithm.w2_0_Recursion;
+package wlow03_datastruct_algorithm.datastruct.w1_1_LinkedList.exercise;
 
 import wlow03_datastruct_algorithm.datastruct.w1_1_LinkedList.ListNode;
 
@@ -7,7 +7,7 @@ import wlow03_datastruct_algorithm.datastruct.w1_1_LinkedList.ListNode;
  * 新链表的节点应当由原链表拼接而成 <br>
  * https://leetcode.cn/problems/merge-k-sorted-lists
  */
-public class R16_LinkedListMergeMultiple {
+public class L07_LinkedListMergeMultiple {
     public static void main(String[] args) {
         // lists = [[1,4,5],[1,3,4],[2,6]]
         ListNode[] lists = {
@@ -46,7 +46,7 @@ public class R16_LinkedListMergeMultiple {
         // }
         int mid = (i + j) >>> 1;
         // i和j之间还有链表时, 从中间分开, 然后'归并'
-        return R15_LinkedListMerge.merge(
+        return L06_LinkedListMerge.merge(
                 doMergeMultipleLists(lists, i, mid),
                 doMergeMultipleLists(lists, mid + 1, j)
         );

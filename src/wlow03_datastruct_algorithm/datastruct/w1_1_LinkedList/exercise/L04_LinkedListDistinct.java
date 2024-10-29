@@ -1,4 +1,4 @@
-package wlow03_datastruct_algorithm.algorithm.w2_0_Recursion;
+package wlow03_datastruct_algorithm.datastruct.w1_1_LinkedList.exercise;
 
 import wlow03_datastruct_algorithm.datastruct.w1_1_LinkedList.ListNode;
 
@@ -6,7 +6,7 @@ import wlow03_datastruct_algorithm.datastruct.w1_1_LinkedList.ListNode;
  * <h2>有序单向链表删除值重复的节点, 使得每个值只出现一次, 返回去重后的链表头部</h2>
  * https://leetcode.cn/problems/remove-duplicates-from-sorted-list
  */
-public class R13_LinkedListDistinct {
+public class L04_LinkedListDistinct {
     public static void main(String[] args) {
         // 传入的链表已升序排序
         ListNode head = ListNode.ofList(1, 2, 2, 3, 4, 4, 4);
@@ -36,7 +36,7 @@ public class R13_LinkedListDistinct {
 
     /**
      * <h3>方法2 - 正序递归去重</h3>
-     * 📌📌参考 {@link R11_LinkedListDelByValue#deleteByValue2}
+     * 📌📌参考 {@link L02_LinkedListDelByValue#deleteByValue2}
      */
     public static ListNode distinct1(ListNode cur) {
         if (cur != null && cur.next != null) {

@@ -24,4 +24,14 @@ public class TestQueue {
         queue.poll();
         System.out.println(queue.isEmpty());
     }
+
+    @Test
+    @DisplayName("2. 队列的数组实现(环形数组)")
+    void arrayQueue() {
+        ArrayQueue<Integer> q = new ArrayQueue<>();
+        q.offer(1);
+        q.offer(2);
+        q.offer(3);
+        System.out.println(q);
+    }
 }

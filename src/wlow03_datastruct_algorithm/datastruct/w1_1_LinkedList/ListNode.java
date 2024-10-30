@@ -33,7 +33,7 @@ public class ListNode {
         System.out.println(sj);
     }
 
-    // 直接sout打印
+    // 直接打印时, 输出以当前节点为头节点的链表
     @Override
     public String toString() {
         StringJoiner sj = new StringJoiner(", ", "[", "]");

@@ -1,0 +1,27 @@
+package wlow03_datastruct_algorithm.datastruct.w1_2_Queue;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+/**
+ * <h1>队列</h1>
+ * 一组顺序的数据集合, 只能在头部增加数据, 在尾部移除数据
+ */
+public class TestQueue {
+    @Test
+    @DisplayName("1. 队列的链表实现(单向环形链表)")
+    void linkedListQueue() {
+        LinkedListQueue<Integer> queue = new LinkedListQueue<>(3);
+        queue.offer(1);
+        queue.offer(2);
+        queue.offer(3);
+        System.out.println(queue.offer(4));
+        System.out.println(queue);
+        System.out.println(queue.isFull());
+        queue.poll();
+        queue.poll();
+        System.out.println(queue);
+        queue.poll();
+        System.out.println(queue.isEmpty());
+    }
+}

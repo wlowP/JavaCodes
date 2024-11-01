@@ -21,6 +21,12 @@ public interface MyQueue<E> {
     E peek();
 
     /**
+     * 获取队列中元素的个数
+     * @return 队列中元素的个数
+     */
+    int size();
+
+    /**
      * 检查队列是否为空
      * @return 队列为空时返回true, 否则返回false
      */

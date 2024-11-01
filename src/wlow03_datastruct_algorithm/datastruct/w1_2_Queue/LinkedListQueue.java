@@ -63,6 +63,11 @@ public class LinkedListQueue<E> implements MyQueue<E>, Iterable<E> {
     }
 
     @Override
+    public int size() {
+        return size;
+    }
+
+    @Override
     public boolean isEmpty() {
         return head == tail;
     }

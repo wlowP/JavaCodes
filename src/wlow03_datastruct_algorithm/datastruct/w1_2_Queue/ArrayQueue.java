@@ -52,6 +52,11 @@ public class ArrayQueue<E> implements MyQueue<E>, Iterable<E> {
     }
 
     @Override
+    public int size() {
+        return size;
+    }
+
+    @Override
     public E peek() {
         if (isEmpty()) {
             return null;

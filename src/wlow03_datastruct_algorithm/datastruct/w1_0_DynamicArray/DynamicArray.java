@@ -8,11 +8,20 @@ import java.util.stream.IntStream;
 
 class DynamicArray implements Iterable<Integer>{
     // 数组实际大小, 同时也是指向新元素应当插入的末尾位置
-    private int size;
+    private int size = 0;
     // 数组最大容量
     private int capacity = 8;
     // 底层数组. 初始容量为0, 只有在第一次添加数据时才会被初始化. 初始化容量为8
-    private int[] data = {};
+    private int[] data;
+
+    public DynamicArray() {
+        data = new int[capacity];
+    }
+
+    public DynamicArray(int initialCapacity) {
+        capacity = initialCapacity;
+        data = new int[capacity];
+    }
 
     /**
      * 向数组尾部插入新元素
@@ -33,8 +42,7 @@ class DynamicArray implements Iterable<Integer>{
         }
 
         // 容量检查
-        if (size == 0) initialize();
-        else if (size == capacity) grow();
+        if (size == capacity) grow();
 
         // 如果不是在尾部插入, 先将部分元素后移再插入新元素
         if (index < size) {
@@ -84,13 +92,6 @@ class DynamicArray implements Iterable<Integer>{
         int[] newData = new int[capacity];
         System.arraycopy(data, 0, newData, 0, size);
         data = newData;
-    }
-
-    /**
-     * 初始化数组
-     */
-    private void initialize() {
-        data = new int[capacity];
     }
 
     @Override

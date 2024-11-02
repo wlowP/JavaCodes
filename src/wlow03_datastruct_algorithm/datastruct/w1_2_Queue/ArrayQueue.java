@@ -3,17 +3,27 @@ package wlow03_datastruct_algorithm.datastruct.w1_2_Queue;
 import java.util.Iterator;
 import java.util.StringJoiner;
 
+/**
+ * <h2>队列的数组实现</h2>
+ * 底层是通过指针实现的环形数组
+ */
 public class ArrayQueue<E> implements MyQueue<E>, Iterable<E> {
     /**
      * 指针代表队列的头尾
      */
     private int head = 0;
+    // tail 指向的位置为队列尾元素后一个位置, 不存储元素
     private int tail = 0;
 
     /**
      * 数组要多预留一个空位置, 以区分队列为空以及已满的状态
      */
     private final E[] data;
+    /**
+     * {@link #isEmpty()} 和 {@link #isFull()} 也可以用size来判断(size == 0, size == data.length) <br>
+     * 此时 {@link #data} 初始化时就不用额外预留一个位置了 <br>
+     * 并且 {@link #iterator()} 迭代器也不是记录索引而是记录遍历的个数count
+     */
     private int size = 0;
 
     @SuppressWarnings("unchecked")
@@ -46,6 +56,7 @@ public class ArrayQueue<E> implements MyQueue<E>, Iterable<E> {
             return null;
         }
         E value = data[head];
+        data[head] = null; // 防止内存泄漏
         head = (head + 1) % data.length;
         size--;
         return value;

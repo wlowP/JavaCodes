@@ -34,4 +34,14 @@ public class TestQueue {
         q.offer(3);
         System.out.println(q);
     }
+
+    @Test
+    @DisplayName("3. 队列的数组实现, 指针采用位运算提供性能")
+    void arrayQueue1() {
+        ArrayQueue1<String> q = new ArrayQueue1<>(1 << 8);
+        q.offer("a");
+        q.offer("b");
+        q.offer("c");
+        System.out.println(q);
+    }
 }

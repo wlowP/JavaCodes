@@ -7,9 +7,9 @@ int foo(int a, int b, int c, int d, int e, int f){
              }
     // what the hell
     /*
-    *  牛逼
+*  牛逼
     *
-    */
-             int main() {
+    */int
+              main() {
                   return foo(1,2,3,4,5,6);//Comments1
              }

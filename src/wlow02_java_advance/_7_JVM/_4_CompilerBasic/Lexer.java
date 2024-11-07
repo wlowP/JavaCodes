@@ -1,9 +1,12 @@
 package wlow02_java_advance._7_JVM._4_CompilerBasic;
 
-import java.io.*;
-import java.nio.file.Files;
+import wlow02_java_advance._7_JVM._4_CompilerBasic.exception.LexerException;
+
 import java.util.ArrayList;
 import java.util.List;
+
+import static wlow02_java_advance._7_JVM._4_CompilerBasic.exception.CompilerException.column;
+import static wlow02_java_advance._7_JVM._4_CompilerBasic.exception.CompilerException.line;
 
 /**
  * 简单的词法分析器 <br>
@@ -16,19 +19,14 @@ import java.util.List;
  */
 public class Lexer {
     // 读取的全部文本
-    String text;
+    private final String text;
     // 当前读到的字符. 为text中的索引, 从0开始
-    int index;
-    Character currentChar;
-    List<Token> tokens;
+    private int index;
+    private Character currentChar;
+    private final List<Token> tokens;
 
     // 符号串, 用于判断字符是否是符号
     static final String symbols = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~";
-
-    // 当前读取到的token的行号, 列号(都从1开始)
-    // 方便出错的时候抛出异常
-    int line = 1;
-    int column = 1;
 
     public Lexer(String text) {
         // 末尾加一个换行符当哨兵以免在某些情况下要额外判断
@@ -56,7 +54,7 @@ public class Lexer {
 
         index++;
         if (index > text.length() - 1) {
-            currentChar = null;
+            stopProcess();
         } else {
             currentChar = text.charAt(index);
             column++;
@@ -153,42 +151,55 @@ public class Lexer {
         return null;
     }
 
+    // 跳转到下一行的开头
+    private void skipLine() {
+        int lineEndIndex = text.indexOf("\n", index);
+        // endIndex一定不等于-1, 因为text末尾一定有一个哨兵换行符
+        index = lineEndIndex + 1;
+        column = 1;
+        line++;
+        currentChar = text.charAt(index);
+    }
+
     // 跳过注释
     private void skipComment(CommentType commentType) {
         String commentEnd;
         switch (commentType) {
-            case LINE -> {
-                commentEnd = "\n";
-                int endIndex = text.indexOf(commentEnd, index);
-                // endIndex一定不等于-1, 因为text末尾一定有一个哨兵换行符
-                index = endIndex + 1;
-                column = 1;
-                line++;
-                currentChar = text.charAt(index);
-            }
+            case LINE -> skipLine();
             case BLOCK, DOC -> {
                 commentEnd = "*/";
                 int endIndex = text.indexOf(commentEnd, index);
                 if (endIndex == -1) {
-                    error("未闭合的注释");
-                    // 直接结束处理
-                    currentChar = null;
+                    error(commentType == CommentType.BLOCK ? "未闭合的块注释" : "未闭合的文档注释");
+                    stopProcess();
                     return;
                 }
-                while (!text.startsWith(commentEnd, index)) {
-                    next();
+                // 块注释或文档注释中间的"* ...."行都可以直接跳过
+                while (text.indexOf("\n", index) < endIndex) {
+                    skipLine();
                 }
-                // 跳过"*/"本身
+                // 结束部分commentEnd后面可能紧跟着代码, 所以直接跳转到结束部分之后
+                column = endIndex - index + 1;
+                index = endIndex;
+                currentChar = text.charAt(index);
+                // 跳过"*/"或"**/"本身
                 for (int i = 0; i < commentEnd.length(); i++) {
                     next();
                 }
             }
-            case null -> {}
+            default -> {}
         }
     }
 
+    /**
+     * 终止词法处理. 下次调用 {@link #getNextToken()} 将返回EOF
+     */
+    private void stopProcess() {
+        currentChar = null;
+    }
+
     // 根据currentChar生成下一个token
-    private Token getNextToken() {
+    public Token getNextToken() {
         while (currentChar != null) {
             // 跳过连续的空白字符或者换行符
             if (Character.isWhitespace(currentChar)) {
@@ -222,62 +233,30 @@ public class Lexer {
             error("意外的符号");
         }
 
-        // 跳出循环时说明文件处理完毕
         return new Token(TokenType.EOF, null, line, column, 0);
     }
 
-    private List<Token> getAllToken() {
+    public void readTokens() {
         Token token = getNextToken();
         tokens.add(token);
         while (token.type != TokenType.EOF) {
             token = getNextToken();
             tokens.add(token);
         }
+    }
+
+    public List<Token> getTokens() {
         return tokens;
     }
 
     private void error(String message) {
-        System.out.printf("%s at: line %d, column %d", message, line, column);
-    }
-
-    static class Token {
-        TokenType type;
-        String value;
-        int line;
-        int column;
-        int length;
-
-        public Token() {}
-        public Token(TokenType type, String value, int line, int column, int length) {
-            this.type = type;
-            this.value = value;
-            this.line = line;
-            this.column = column;
-            this.length = length;
-        }
+        throw new LexerException(message);
     }
 
     /**
      * 注释类型. 行注释, 块注释, 文档注释
      */
-    enum CommentType {
+    private enum CommentType {
         LINE, BLOCK, DOC
-    }
-
-    public static void main(String[] args) {
-        String path = "IOPractice/c-text";
-        String inputText;
-
-        try {
-            inputText = Files.readString(new File(path).toPath());
-        } catch (IOException e) {
-            System.err.println("读取文件出错");
-            return;
-        }
-
-        Lexer lexer = new Lexer(inputText);
-        List<Token> allToken = lexer.getAllToken();
-        allToken.forEach(token -> System.out.printf("%s: %s (%d %d, %d)\n", token.value, token.type, token.line, token.column, token.length));
-        System.out.println("tokens: " + allToken.size());
     }
 }

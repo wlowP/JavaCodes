@@ -1,0 +1,20 @@
+package wlow02_java_advance._7_JVM._4_CompilerBasic.ASTNode;
+
+import wlow02_java_advance._7_JVM._4_CompilerBasic.Token;
+
+/**
+ * 二元运算符节点
+ */
+public class BinaryOp extends ASTNode{
+    // 左右操作数节点
+    ASTNode left;
+    ASTNode right;
+    // 二元运算符的token
+    Token op;
+
+    public BinaryOp(ASTNode left, ASTNode right, Token op) {
+        this.left = left;
+        this.right = right;
+        this.op = op;
+    }
+}

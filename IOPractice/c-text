@@ -1,6 +1,6 @@
 /**
-* doc
-* @return
+* doc 编译原理实验用的源码文件
+* @return the sum of parameters
 * */
 int foo(int a, int b, int c, int d, int e, int f){
                   return a+b + c+d+e+f;

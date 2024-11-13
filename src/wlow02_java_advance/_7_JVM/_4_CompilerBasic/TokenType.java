@@ -37,7 +37,7 @@ public enum TokenType {
     SWITCH("switch"),
     CASE("case"),
     RETURN("return"),
-    // 基本数据类型
+    // 基本数据类型, 目前只支持int
     INT("int"),
     // 多值类型
     IDENTIFIER("IDENTIFIER"),

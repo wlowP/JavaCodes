@@ -5,7 +5,7 @@ public class CompilerException extends RuntimeException {
      * 当前读取到的token的行号, 列号(都从1开始) <br>
      * 方便出错的时候抛出异常
      */
-    // 静态属性能够被直接继承
+    // 静态属性能够被直接继承, 子类可以直接访问
     public static int line = 1;
     public static int column = 1;
 

@@ -78,7 +78,7 @@ public class Lexer {
             next();
         }
 
-        return new Token(TokenType.INTEGER, value.toString(), line, column, column - columnTemp);
+        return new Token(TokenType.INTEGER, Integer.parseInt(value.toString()), line, column, column - columnTemp);
     }
 
     // 标识符或者关键字的token

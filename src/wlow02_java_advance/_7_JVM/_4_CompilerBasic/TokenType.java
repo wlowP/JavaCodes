@@ -28,6 +28,7 @@ public enum TokenType {
     SEMICOLON(";"),
     // 关键字
     IF("if"),
+    THEN("then"),
     ELSE("else"),
     WHILE("while"),
     FOR("for"),

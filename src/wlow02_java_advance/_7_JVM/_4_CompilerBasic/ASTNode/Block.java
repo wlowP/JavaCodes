@@ -14,7 +14,7 @@ public class Block extends ASTNode{
     // 代码块中的语句列表
     List<ASTNode> statementNodes;
 
-    public Block(Token left, Token right, List<ASTNode> statementNodes) {
+    public Block(Token left, List<ASTNode> statementNodes, Token right) {
         this.left = left;
         this.right = right;
         this.statementNodes = statementNodes;

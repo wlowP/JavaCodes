@@ -4,9 +4,10 @@
 * */
 int foo(int a, int b, int c, int d, int e, int f){
                     a = a + 1;
-                    if (a > 0) {
+                    if (a > 0) then
                         b = b + 1;
-                    }
+                    else
+                        c = c + 1;
                   return a+b + c+d+e+f;
              }
     // what the hell

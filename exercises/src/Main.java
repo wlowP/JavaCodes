@@ -1,10 +1,18 @@
-import java.io.File;
-import java.time.LocalDateTime;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println("测试JAR包运行: " + LocalDateTime.now());
-        System.out.println(new File("").getAbsolutePath());
-        System.out.println(new File("/").getAbsolutePath());
+        int i = 0;
+        while (i <= 10) {
+            i++;
+            switch (i) {
+                case 1 -> {
+                    continue;
+                }
+                case 2 -> {
+                    System.out.println(i);
+                }
+            }
+            System.out.println(i);
+        }
     }
 }

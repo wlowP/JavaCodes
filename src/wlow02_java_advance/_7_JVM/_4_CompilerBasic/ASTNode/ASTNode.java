@@ -5,4 +5,3 @@ package wlow02_java_advance._7_JVM._4_CompilerBasic.ASTNode;
  */
 public abstract class ASTNode {
 }
-

@@ -1,5 +1,7 @@
 package wlow02_java_advance._7_JVM._4_CompilerBasic;
 
+import wlow02_java_advance._7_JVM._4_CompilerBasic.ASTNode.ASTNode;
+
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -18,9 +20,14 @@ public class Main {
         }
 
         Lexer lexer = new Lexer(inputText);
-        lexer.readTokens();
-        List<Token> allToken = lexer.getTokens();
-        allToken.forEach(token -> System.out.printf("%s: %s (%d %d, %d)\n", token.value, token.type, token.line, token.column, token.length));
-        System.out.println("tokens: " + allToken.size());
+
+        // lexer.readTokens();
+        // List<Token> allToken = lexer.getTokens();
+        // allToken.forEach(token -> System.out.printf("%s: %s (%d %d, %d)\n", token.value, token.type, token.line, token.column, token.length));
+        // System.out.println("tokens: " + allToken.size());
+
+        Parser parser = new Parser(lexer);
+        List<ASTNode> parse = parser.parse();
+        System.out.println("parse = " + parse);
     }
 }

@@ -40,8 +40,13 @@ public class NodeVisitor {
             }
             method.invoke(this, node);
         } catch (Exception e) {
-            System.err.println("遍历节点时出现异常: " + e.getMessage());
+            // System.err.println("遍历节点时出现异常: " + e.getClass());
+            e.printStackTrace();
         }
+    }
+
+    protected void error(String message, Token token) {
+        throw new SemanticAnalyzerException(message, token);
     }
 
     /**
@@ -50,7 +55,7 @@ public class NodeVisitor {
      * @return 转换后的节点类型, 若转换失败则返回null
      * @param <T> 期望的节点类型
      */
-    static <T> T castNode(ASTNode node) {
+    protected static <T> T castNode(ASTNode node) {
         try {
             return (T) node;
         } catch (ClassCastException e) {

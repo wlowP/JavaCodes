@@ -1,15 +1,11 @@
 package wlow02_java_advance._0_Test;
 
+import java.text.MessageFormat;
+
 public class Test_1 {
     public static void main(String[] args) {
-        B b = new B();
-        C c = new C();
-
-        test(c);
+        System.out.println(MessageFormat.format("Hello, {0,number}! {1}", 13, "aa"));
     }
 
-    public static void test(A a) {
-        A x = (B) a;
-    }
 }
 

@@ -32,5 +32,8 @@ public class Main {
 
         SemanticAnalyzer semanticAnalyzer = new SemanticAnalyzer(true);
         semanticAnalyzer.semanticAnalyze(parse);
+
+        CodeGenerator codeGenerator = new CodeGenerator();
+        codeGenerator.codeGenerate(parse);
     }
 }

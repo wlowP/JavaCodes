@@ -2,14 +2,13 @@ package wlow02_java_advance._7_JVM._4_CompilerBasic;
 
 import wlow02_java_advance._7_JVM._4_CompilerBasic.ASTNode.*;
 import wlow02_java_advance._7_JVM._4_CompilerBasic.ASTNode.Number;
-import wlow02_java_advance._7_JVM._4_CompilerBasic.exception.SemanticAnalyzerException;
 import wlow02_java_advance._7_JVM._4_CompilerBasic.symbol.*;
 
 import java.util.List;
 
 public class SemanticAnalyzer extends NodeVisitor {
     // visitor当前所在作用域
-    ScopedSymbolTable currentScope;
+    private ScopedSymbolTable currentScope;
 
     private final boolean DEBUG;
 
@@ -28,10 +27,6 @@ public class SemanticAnalyzer extends NodeVisitor {
         if (DEBUG) {
             System.out.println(message);
         }
-    }
-
-    private void error(String message, Token token) {
-        throw new SemanticAnalyzerException(message, token);
     }
 
     // 遍历单元运算符节点
@@ -97,7 +92,7 @@ public class SemanticAnalyzer extends NodeVisitor {
         if (variableSymbol == null) {
             error("语义错误: 变量未定义: " + node.value, node.token);
         } else {
-            node.symbol = variableSymbol;
+            node.symbol = (ParameterSymbol) variableSymbol;
         }
     }
 

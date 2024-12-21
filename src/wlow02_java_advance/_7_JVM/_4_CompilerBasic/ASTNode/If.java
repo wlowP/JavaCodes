@@ -5,11 +5,11 @@ package wlow02_java_advance._7_JVM._4_CompilerBasic.ASTNode;
  */
 public class If extends ASTNode{
     // 条件表达式
-    ASTNode condition;
+    public ASTNode condition;
     // 条件为真时执行的语句
-    ASTNode thenStatement;
+    public ASTNode thenStatement;
     // 条件为假时执行的语句
-    ASTNode elseStatement;
+    public ASTNode elseStatement;
 
     public If(ASTNode condition, ASTNode thenStatement, ASTNode elseStatement) {
         this.condition = condition;

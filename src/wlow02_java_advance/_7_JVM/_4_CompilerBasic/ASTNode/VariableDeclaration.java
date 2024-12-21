@@ -5,9 +5,9 @@ package wlow02_java_advance._7_JVM._4_CompilerBasic.ASTNode;
  */
 public class VariableDeclaration extends ASTNode{
     // 变量类型节点
-    ASTNode type;
+    public ASTNode type;
     // 变量节点
-    ASTNode variable;
+    public ASTNode variable;
 
     public VariableDeclaration(ASTNode type, ASTNode variable) {
         this.type = type;

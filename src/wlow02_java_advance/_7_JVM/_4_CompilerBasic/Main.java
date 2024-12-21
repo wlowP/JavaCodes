@@ -29,5 +29,8 @@ public class Main {
         Parser parser = new Parser(lexer);
         List<ASTNode> parse = parser.parse();
         System.out.println("parse = " + parse);
+
+        SemanticAnalyzer semanticAnalyzer = new SemanticAnalyzer(true);
+        semanticAnalyzer.semanticAnalyze(parse);
     }
 }

@@ -7,9 +7,9 @@ import wlow02_java_advance._7_JVM._4_CompilerBasic.Token;
  */
 public class UnaryOp extends ASTNode{
     // 运算符的token
-    Token op;
+    public Token op;
     // 右操作数
-    ASTNode right;
+    public ASTNode right;
 
     public UnaryOp(Token op, ASTNode right) {
         this.op = op;

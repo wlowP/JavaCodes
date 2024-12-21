@@ -532,6 +532,6 @@ public class Parser {
     }
 
     private void error(String message) {
-        throw new ParserException(message);
+        throw new ParserException(message, true);
     }
 }

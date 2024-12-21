@@ -7,10 +7,10 @@ import wlow02_java_advance._7_JVM._4_CompilerBasic.Token;
  */
 public class BinaryOp extends ASTNode{
     // 左右操作数节点
-    ASTNode left;
-    ASTNode right;
+    public ASTNode left;
+    public ASTNode right;
     // 二元运算符的token
-    Token op;
+    public Token op;
 
     public BinaryOp(ASTNode left, Token op, ASTNode right) {
         this.left = left;

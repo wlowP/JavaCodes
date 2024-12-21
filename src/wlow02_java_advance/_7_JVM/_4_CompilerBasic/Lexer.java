@@ -250,7 +250,7 @@ public class Lexer {
     }
 
     private void error(String message) {
-        throw new LexerException(message);
+        throw new LexerException(message, true);
     }
 
     /**

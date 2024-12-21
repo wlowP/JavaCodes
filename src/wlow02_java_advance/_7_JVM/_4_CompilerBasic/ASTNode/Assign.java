@@ -7,11 +7,11 @@ import wlow02_java_advance._7_JVM._4_CompilerBasic.Token;
  */
 public class Assign extends ASTNode{
     // 被赋值的变量
-    ASTNode left;
+    public ASTNode left;
     // 赋值符号的token
-    Token op;
+    public Token op;
     // 赋值的表达式
-    ASTNode right;
+    public ASTNode right;
 
     public Assign(ASTNode left, Token op, ASTNode right) {
         this.left = left;

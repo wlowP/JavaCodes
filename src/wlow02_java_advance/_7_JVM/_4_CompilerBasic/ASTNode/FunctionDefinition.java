@@ -7,15 +7,15 @@ import java.util.List;
  */
 public class FunctionDefinition extends ASTNode{
     // 函数返回值类型
-    ASTNode type;
+    public ASTNode type;
     // 函数名
-    String functionName;
+    public String functionName;
     // 形参节点列表
-    List<ASTNode> formalParameters;
+    public List<ASTNode> formalParameters;
     // 函数体代码块节点
-    ASTNode block;
+    public ASTNode block;
     // 偏移量, 在语义分析时使用
-    int offset = 0;
+    public int offset = 0;
 
     public FunctionDefinition(ASTNode type, String functionName, ASTNode block, List<ASTNode> formalParameters) {
         this.type = type;

@@ -7,11 +7,11 @@ import wlow02_java_advance._7_JVM._4_CompilerBasic.Token;
  */
 public class Return extends ASTNode{
     // return的token本身. 包含行号列号信息
-    Token token;
+    public Token token;
     // return返回的表达式
-    ASTNode right;
+    public ASTNode right;
     // return所在的函数名称
-    String functionName;
+    public String functionName;
 
     public Return(Token token, ASTNode right, String functionName) {
         this.token = token;

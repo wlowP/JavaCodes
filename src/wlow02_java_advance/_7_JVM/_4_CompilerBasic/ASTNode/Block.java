@@ -9,10 +9,10 @@ import java.util.List;
  */
 public class Block extends ASTNode{
     // 首尾包着的大括号的token
-    Token left;
-    Token right;
+    public Token left;
+    public Token right;
     // 代码块中的语句列表
-    List<ASTNode> statementNodes;
+    public List<ASTNode> statementNodes;
 
     public Block(Token left, List<ASTNode> statementNodes, Token right) {
         this.left = left;

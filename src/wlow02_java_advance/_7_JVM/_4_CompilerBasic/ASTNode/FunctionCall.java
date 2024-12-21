@@ -9,11 +9,11 @@ import java.util.List;
  */
 public class FunctionCall extends ASTNode{
     // 函数名
-    String functionName;
+    public String functionName;
     // 实参列表
-    List<ASTNode> actualParameterNodes;
+    public List<ASTNode> actualParameterNodes;
     // 函数名对应的标识符的token
-    Token token;
+    public Token token;
 
     public FunctionCall(String functionName, List<ASTNode> actualParameterNodes, Token token) {
         this.functionName = functionName;

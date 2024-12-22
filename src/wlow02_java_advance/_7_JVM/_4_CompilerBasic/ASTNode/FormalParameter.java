@@ -1,7 +1,6 @@
 package wlow02_java_advance._7_JVM._4_CompilerBasic.ASTNode;
 
 import wlow02_java_advance._7_JVM._4_CompilerBasic.symbol.ParameterSymbol;
-import wlow02_java_advance._7_JVM._4_CompilerBasic.symbol.Symbol;
 
 /**
  * 形参节点

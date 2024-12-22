@@ -15,6 +15,7 @@ import static wlow02_java_advance._7_JVM._4_CompilerBasic.exception.CompilerExce
  *     <li>标识符以及关键字</li>
  *     <li>整数常量</li>
  *     <li>标点符号</li>
+ *     <li>注释, 包括行注释, 块注释, 文档注释</li>
  * </ul>
  */
 public class Lexer {
@@ -236,6 +237,9 @@ public class Lexer {
         return new Token(TokenType.EOF, null, line, column, 0);
     }
 
+    /**
+     * 读取全部token. 仅用于测试Lexer的输出
+     */
     public void readTokens() {
         Token token = getNextToken();
         tokens.add(token);

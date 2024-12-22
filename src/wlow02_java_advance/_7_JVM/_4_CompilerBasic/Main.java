@@ -24,16 +24,16 @@ public class Main {
         // lexer.readTokens();
         // List<Token> allToken = lexer.getTokens();
         // allToken.forEach(token -> System.out.printf("%s: %s (%d %d, %d)\n", token.value, token.type, token.line, token.column, token.length));
-        // System.out.println("tokens: " + allToken.size());
+        // System.out.println("total: " + allToken.size());
 
         Parser parser = new Parser(lexer);
-        List<ASTNode> parse = parser.parse();
-        System.out.println("parse = " + parse);
+        List<ASTNode> ASTTrees = parser.parse();
+        // System.out.println("ASTTrees = " + ASTTrees);
 
         SemanticAnalyzer semanticAnalyzer = new SemanticAnalyzer(true);
-        semanticAnalyzer.semanticAnalyze(parse);
+        semanticAnalyzer.semanticAnalyze(ASTTrees);
 
         CodeGenerator codeGenerator = new CodeGenerator();
-        codeGenerator.codeGenerate(parse);
+        codeGenerator.codeGenerate(ASTTrees);
     }
 }

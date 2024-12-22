@@ -40,8 +40,8 @@ public class NodeVisitor {
             }
             method.invoke(this, node);
         } catch (Exception e) {
-            // System.err.println("遍历节点时出现异常: " + e.getClass());
-            e.printStackTrace();
+            System.err.println("遍历节点时出现异常: " + e.getClass());
+            // e.printStackTrace();
         }
     }
 

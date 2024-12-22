@@ -5,6 +5,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+/**
+ * 词法单元Token的类型
+ */
 public enum TokenType {
     // 标点符号, 运算符
     PLUS("+"),
@@ -53,6 +56,9 @@ public enum TokenType {
             token -> token
     ));
 
+    /**
+     * 根据value获取TokenType. 从预定义好的tokenTypeValues中获取
+     */
     static TokenType getByValue(String value) {
         return tokenTypeValues.get(value);
     }

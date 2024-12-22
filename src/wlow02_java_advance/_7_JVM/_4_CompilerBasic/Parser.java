@@ -45,7 +45,7 @@ public class Parser {
     }
 
     /**
-     * 将内部lexer的token列表转化为语法节点 <br>
+     * 将内部lexer的token列表转化为语法节点, 并组成AST <br>
      * <h2>语法规则总和:</h2>
      * <pre><code>
      *     program = function_definition*

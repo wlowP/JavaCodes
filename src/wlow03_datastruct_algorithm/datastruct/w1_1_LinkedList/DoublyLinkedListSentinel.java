@@ -133,7 +133,7 @@ public class DoublyLinkedListSentinel implements Iterable<Integer> {
 
     /**
      * 删除最后一个节点.
-     * <b>能便捷地操作末尾节点, 时双向链表的一大优势</b>
+     * <b>能便捷地操作末尾节点, 是双向链表的一大优势</b>
      */
     public void removeLast() {
         if (last.prev == head) {

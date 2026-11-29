@@ -9,10 +9,10 @@ import java.util.Arrays;
 public class D01_Merge2Arr {
     public static void main(String[] args) {
         // nums1长度能容纳nums2时
-        /*int[] nums1 = {1, 2, 3, 0, 0, 0};
+        int[] nums1 = {1, 2, 3, 0, 0, 0};
         int[] nums2 = {2, 5, 6};
         merge(nums1, 3, nums2, 3);
-        System.out.println(Arrays.toString(nums1));*/
+        System.out.println(Arrays.toString(nums1));
 
         int[] nums = {1, 5, 6, 2, 4, 10, 11};
 
@@ -43,7 +43,7 @@ public class D01_Merge2Arr {
             if (nums1[m] >= nums2[n]) {
                 nums1[cur] = nums1[m];
                 m--;
-                // 其中一个数组遍历完时, 把另一个数组的剩余部分直接拼接
+                // nums1遍历完时, 把nums2的剩余部分直接拼接
                 if (m == -1) {
                     System.arraycopy(nums2, 0, nums1, 0, n + 1);
                     break;

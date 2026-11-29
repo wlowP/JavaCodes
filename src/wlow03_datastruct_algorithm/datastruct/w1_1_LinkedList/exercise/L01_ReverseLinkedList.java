@@ -54,7 +54,7 @@ public class L01_ReverseLinkedList {
     public static ListNode reverse(ListNode cur) {
         // 判断cur==null以应对传入空链表的情况
         if (cur == null || cur.next == null) {
-            // 说明这是反转后新链表的头部
+            // cur.next == null说明cur是反转后新链表的头部
             return cur;
         }
         ListNode newHead = reverse(cur.next);

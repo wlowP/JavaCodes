@@ -127,7 +127,7 @@ public class SinglyLinkedListSentinel implements Iterable<Integer> {
      * <b>📌索引-1对应的时哨兵节点, 类内部可以获取</b>
      *
      * @param index 要查找的索引
-     * @return 索引值对应的节点或者null
+     * @return 索引值对应的节点(可以是哨兵节点)或者null
      */
     private Node findNode(int index) {
         // 📌📌由于链表头部存在哨兵节点, 所以查找的时候i要设置为-1

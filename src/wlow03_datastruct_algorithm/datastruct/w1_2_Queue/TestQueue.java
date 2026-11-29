@@ -38,7 +38,7 @@ public class TestQueue {
     @Test
     @DisplayName("3. 队列的数组实现, 指针采用位运算提供性能")
     void arrayQueue1() {
-        ArrayQueue1<String> q = new ArrayQueue1<>(1 << 8);
+        ArrayQueueBitwise<String> q = new ArrayQueueBitwise<>(1 << 8);
         q.offer("a");
         q.offer("b");
         q.offer("c");

@@ -13,7 +13,7 @@ import java.util.Objects;
 public class L09_LinkedListPalindrome {
     public static void main(String[] args) {
         ListNode list = ListNode.ofList(1, 2, 3, 3, 2, 1);
-        System.out.println(isPalindrome2(list));
+        System.out.println(isPalindrome1(list));
     }
 
     /**
@@ -53,7 +53,7 @@ public class L09_LinkedListPalindrome {
 
         // 然后反转一半, '对折'
         // 此方法会修改原链表list, 删除middle之后的节点
-        // 则list.length或者等于halfReversed.length(链表长度为奇数), 或者比halfReversed.length大1
+        // 则head.length或者等于halfReversed.length(链表长度为奇数), 或者比halfReversed.length大1
         ListNode halfReversed = L01_ReverseLinkedList.reverse1(middle);
 
         while (halfReversed != null) {

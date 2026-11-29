@@ -6,11 +6,11 @@ import java.util.StringJoiner;
 /**
  * <h2>数组队列 - 使用位运算提高性能</h2>
  *  - 原理为二进制除法运算, 当除数为2^n时, 被除数的后n位即为余数 <br>
- *  - 将被除数与2^n - 1按位与运算即可得余数 <br>
+ *  - 将被除数与2^n - 1按位与运算即可得余数(模运算) <br>
  * 于是要求底层数组data的长度须为2^n, 并且每次插入/删除元素时, head和tail都直接++ <br>
- * 因为按位与运算对符号位一视同仁, 所以无需head和tail数值溢出的情况
+ * 因为按位与运算对符号位一视同仁, 所以无需考虑head和tail数值溢出的情况
  */
-public class ArrayQueue1<E> implements MyQueue<E>, Iterable<E> {
+public class ArrayQueueBitwise<E> implements MyQueue<E>, Iterable<E> {
     /**
      * 指针代表队列的头尾
      */
@@ -25,7 +25,7 @@ public class ArrayQueue1<E> implements MyQueue<E>, Iterable<E> {
     private final E[] data;
 
     @SuppressWarnings("unchecked")
-    public ArrayQueue1(int capacity) {
+    public ArrayQueueBitwise(int capacity) {
         // 需要检测capacity是否为2^n, 可以用位运算判断
         if ((capacity & (capacity - 1)) != 0) {
             // throw new IllegalArgumentException("容量必须为2的指数");
@@ -37,7 +37,7 @@ public class ArrayQueue1<E> implements MyQueue<E>, Iterable<E> {
     }
 
     @SuppressWarnings("unchecked")
-    public ArrayQueue1() {
+    public ArrayQueueBitwise() {
         // 默认容量为128
         data = (E[]) new Object[1 << 7];
     }
@@ -47,7 +47,7 @@ public class ArrayQueue1<E> implements MyQueue<E>, Iterable<E> {
         if (isFull()) {
             return false;
         }
-        // 📌📌按位与运算, 直接从tail(的二进制串)中'截取'出余数部分
+        // 📌📌按位与运算, 直接从tail(的二进制串)中'截取'出余数部分, 达到模运算的效果
         // 所以要求data的长度一定是2^n
         data[tail & (data.length - 1)] = value;
         // 直接+1
@@ -87,24 +87,24 @@ public class ArrayQueue1<E> implements MyQueue<E>, Iterable<E> {
 
     @Override
     public boolean isFull() {
-        // 就是tail, head数值溢出, 差的结果也是正确的
+        // 就算tail, head数值溢出也没问题
         return tail - head == data.length;
     }
 
     @Override
     public Iterator<E> iterator() {
         return new Iterator<>() {
-            int count = head;
+            int cur = head;
 
             @Override
             public boolean hasNext() {
-                return count != tail;
+                return cur != tail;
             }
 
             @Override
             public E next() {
-                E value = data[count & (data.length - 1)];
-                count++;
+                E value = data[cur & (data.length - 1)];
+                cur++;
                 return value;
             }
         };

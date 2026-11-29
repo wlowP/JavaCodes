@@ -6,7 +6,7 @@ import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.stream.IntStream;
 
-class DynamicArray implements Iterable<Integer>{
+class DynamicArray implements Iterable<Integer> {
     // 数组实际大小, 同时也是指向新元素应当插入的末尾位置
     private int size = 0;
     // 数组最大容量
